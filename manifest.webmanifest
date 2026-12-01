@@ -1,6 +1,6 @@
 {
   "name": "BlueWave Algo Journal",
-  "short_name": "BlueWave",
+  "short_name": "BW Journal",
   "description": "Month-by-month Tradetron backtest journal of BlueWave Algo's automated options strategies.",
   "id": "./",
   "start_url": "./?source=app",
