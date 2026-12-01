@@ -1,5 +1,5 @@
 /* BlueWave Algo Journal service worker: fresh pages when online, saved copy when offline */
-const CACHE = 'bluewave-gh-v19';
+const CACHE = 'bluewave-gh-v20';
 const BASE = self.registration.scope;
 const CORE = ['', 'manifest.webmanifest?v=2', 'icon-192.png?v=2', 'icon-512.png?v=2', 'apple-touch-icon.png?v=2'].map(p => BASE + p);
 self.addEventListener('install', e => {
