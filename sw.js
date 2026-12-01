@@ -1,7 +1,7 @@
 /* BlueWave Algo Journal service worker: fresh pages when online, saved copy when offline */
-const CACHE = 'bluewave-gh-v15';
+const CACHE = 'bluewave-gh-v16';
 const BASE = self.registration.scope;
-const CORE = ['', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'].map(p => BASE + p);
+const CORE = ['', 'manifest.webmanifest?v=2', 'icon-192.png?v=2', 'icon-512.png?v=2', 'apple-touch-icon.png?v=2'].map(p => BASE + p);
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
 });
