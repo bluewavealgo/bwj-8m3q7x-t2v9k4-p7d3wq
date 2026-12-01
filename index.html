@@ -733,6 +733,106 @@ html.ocean .wl-go { color: #0E5A8A; }
   .cmpbar { bottom: calc(14px + env(safe-area-inset-bottom)); width: calc(100% - 28px); justify-content: space-between; }
   .ocb { width: 36px; height: 36px; } .top .r .ocb { display: none; }
 }
+
+/* ===================== TAB UPGRADES (Dec 2026) ===================== */
+/* strategies: hero + tabs */
+.sd-hero { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 14px 18px; margin: -16px -18px 14px; padding: 22px 54px 30px; border-radius: 20px 20px 18px 18px; color: #fff; overflow: hidden;
+  background: radial-gradient(420px 220px at 90% -20%, rgba(255,255,255,.3), transparent 60%), linear-gradient(120deg, color-mix(in srgb, var(--c) 85%, #120A26), color-mix(in srgb, var(--c) 45%, #3B0764)); box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 18px 40px -24px var(--c); }
+.sd-hero::after { content: ""; position: absolute; inset: auto -10% -60% -10%; height: 120%; background: radial-gradient(closest-side, rgba(255,255,255,.12), transparent); pointer-events: none; }
+.sh-l { display: flex; gap: 14px; align-items: center; min-width: 0; flex: 1; position: relative; z-index: 1; } .sh-l small { font-weight: 800; letter-spacing: .16em; font-size: 10.5px; opacity: .85; }
+.sh-l h2 { margin: 2px 0 4px; font-size: 24px; line-height: 1.1; letter-spacing: -.02em; color: #fff !important; } .sh-l p { margin: 0 0 8px; font-size: 12.5px; opacity: .9; }
+.sh-b { display: flex; gap: 6px; flex-wrap: wrap; } .sd-hero .kb { background: rgba(255,255,255,.16); border-color: rgba(255,255,255,.3); color: #fff; } .sd-hero .kb b, .sd-hero .kb.ytd.pos b { color: #fff; }
+.sd-hero .mkt { background: rgba(255,255,255,.92); color: #1D1A17; } .sh-l .kb small { letter-spacing: 0; font-size: 10px; } .sh-l .sh-b small { letter-spacing: 0; }
+.sh-r { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; position: relative; z-index: 1; } .sh-cagr { text-align: right; } .sh-cta { grid-column: 1 / -1; position: relative; z-index: 1; display: flex; } .sh-cta .sub-btn { flex: 1; justify-content: center; } .sh-cagr b { display: block; font: 850 38px/1 var(--f); letter-spacing: -.03em; text-shadow: 0 4px 18px rgba(0,0,0,.25); } .sh-cagr small { font-size: 11px; opacity: .85; font-weight: 700; }
+.sh-dots { position: absolute; left: 0; right: 0; bottom: 10px; display: flex; justify-content: center; gap: 6px; } .sh-dots i { width: 7px; height: 7px; border-radius: 9px; background: rgba(255,255,255,.4); transition: width .3s var(--ease); } .sh-dots i.on { width: 22px; background: #fff; }
+.sh-nav { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255,255,255,.4); background: rgba(255,255,255,.14); color: #fff; font-size: 20px; line-height: 1; cursor: pointer; transition: background .2s, transform .2s; }
+.sh-nav:hover { background: rgba(255,255,255,.28); } .sh-nav.prev { left: 10px; } .sh-nav.next { right: 10px; }
+.sd-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; padding: 4px; border-radius: 14px; background: var(--chip); border: 1px solid var(--line); }
+.sd-tabs button { flex: 1; border: 0; background: none; font: 750 12.5px var(--f); color: var(--mute); padding: 9px 10px; border-radius: 10px; cursor: pointer; white-space: nowrap; transition: all .3s var(--ease); }
+.sd-tabs button.on { color: #fff; background: linear-gradient(100deg, color-mix(in srgb, var(--c) 90%, #fff), var(--c)); box-shadow: 0 8px 18px -10px var(--c); }
+.sd-pane { animation: fade .35s ease; } .sd-pane[hidden] { display: none; }
+.calm { display: grid; grid-template-columns: 1fr 1.2fr; gap: 16px; align-items: center; padding: 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--chip); }
+.calm small { display: block; font-size: 11px; color: var(--faint); font-weight: 700; } .calm b { font-size: 20px; color: var(--cc); } .calm span { display: block; font-size: 11.5px; color: var(--mute); margin-top: 3px; line-height: 1.4; }
+.cmeter { position: relative; height: 12px; border-radius: 9px; background: linear-gradient(90deg, #F43F5E, #F59E0B 35%, #22D3EE 65%, #10B981); display: grid; grid-template-columns: repeat(4, 1fr); }
+.cmeter i { position: absolute; top: 50%; left: var(--w); width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 3px solid var(--cc); transform: translate(-50%, -50%); box-shadow: 0 4px 10px rgba(0,0,0,.35); animation: cmin 1.2s var(--ease) both .3s; }
+@keyframes cmin { from { left: 0; } }
+.cmeter em { font-style: normal; font-size: 9.5px; color: var(--faint); margin-top: 16px; text-align: center; font-weight: 700; }
+.calm.sm { grid-template-columns: auto 1fr; padding: 10px 12px; margin: 10px 0; } .calm.sm b { font-size: 15px; }
+.bgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } .bgrid.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.bcard { border: 1px solid var(--line); border-radius: 14px; padding: 12px; background: var(--chip); transition: transform .35s var(--ease), border-color .3s; } .bcard:hover { transform: translateY(-3px); border-color: var(--c, var(--line-hi)); }
+.bh { display: flex; align-items: center; gap: 8px; font-size: 12.5px; margin-bottom: 4px; } .bh span { color: var(--faint); font-size: 11.5px; } .bh b.neg, .bh .neg { font: 800 14px var(--m); color: var(--neg); }
+.bcard small { font-size: 11.5px; color: var(--mute); } .bnc { stroke-dasharray: 999; }
+/* leaderboard */
+.trophies .tro { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.tr { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; padding: 16px 10px 14px; border-radius: 16px; text-decoration: none; overflow: hidden;
+  background: radial-gradient(180px 120px at 50% 0%, color-mix(in srgb, var(--c) 26%, transparent), transparent 70%), var(--chip); border: 1px solid color-mix(in srgb, var(--c) 40%, var(--line)); transition: transform .4s var(--ease), box-shadow .4s; animation: rise .6s var(--ease) both; animation-delay: calc(var(--i) * 90ms + .2s); }
+.tr:hover { transform: translateY(-6px) scale(1.03); box-shadow: 0 22px 40px -22px var(--c); }
+.tr .te { font-size: 30px; filter: drop-shadow(0 6px 10px rgba(0,0,0,.25)); animation: trb 2.8s ease-in-out infinite; animation-delay: calc(var(--i) * .3s); } @keyframes trb { 50% { transform: translateY(-5px) rotate(-6deg); } }
+.tr small { font-size: 10.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--faint); } .tr b { font-size: 13.5px; } .tr em { font-style: normal; font-size: 12px; font-weight: 750; color: var(--c); }
+.race-m { font-size: 15px; margin: -4px 0 8px; } .race-m b { font: 850 22px var(--f); background: linear-gradient(90deg, var(--ink), var(--acc)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.race-b { position: relative; height: 184px; }
+.rr { position: absolute; left: 0; right: 0; top: 0; height: 40px; display: grid; grid-template-columns: 26px 150px 1fr 70px; align-items: center; gap: 10px; transition: transform .45s var(--ease), opacity .3s; }
+.rr.off { opacity: .35; } .rn { font-size: 12.5px; font-weight: 750; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rbar { height: 18px; border-radius: 9px; background: var(--chip); border: 1px solid var(--line); overflow: hidden; } .rbar i { display: block; height: 100%; border-radius: 9px; background: linear-gradient(90deg, color-mix(in srgb, var(--c) 55%, #fff), var(--c)); box-shadow: 0 0 14px var(--c); transition: width .45s var(--ease); }
+.rv { font: 800 13px var(--m); text-align: right; }
+.confetti { position: absolute; inset: 0; pointer-events: none; overflow: hidden; border-radius: inherit; z-index: 9; }
+.confetti i { position: absolute; top: -14px; border-radius: 2px; animation: cfall 2.4s cubic-bezier(.25,.6,.4,1) forwards; }
+@keyframes cfall { to { transform: translate(var(--dx), 420px) rotate(var(--r)); opacity: 0; } }
+/* calendar */
+.cal-ribbon { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; margin: 14px 0 6px; }
+.yrb { display: flex; flex-direction: column; gap: 5px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--chip); animation: rise .5s var(--ease) both; animation-delay: calc(var(--i) * 70ms); transition: transform .3s var(--ease); }
+.yrb:hover { transform: translateY(-3px); } .yrb b { font-size: 14px; } .yrb b small { font-weight: 600; color: var(--faint); font-size: 11px; }
+.yrb .yv { font: 850 22px var(--m); } .yrb .yg { font-size: 11.5px; color: var(--mute); display: flex; align-items: center; gap: 8px; } .yrb .yg i { flex: 0 0 60px; height: 6px; border-radius: 9px; background: linear-gradient(90deg, var(--pos) var(--w), var(--na) var(--w)); }
+.yrb .ys { font-size: 11.5px; color: var(--mute); }
+.cal .cc { box-shadow: inset 0 1px 0 rgba(255,255,255,.22), inset 0 -8px 14px -10px rgba(0,0,0,.25); transition: transform .25s var(--ease), box-shadow .25s; }
+.cal .cc:hover { transform: scale(1.12); z-index: 3; box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 10px 22px -10px rgba(0,0,0,.6); }
+.cal-pop { border-radius: 14px; box-shadow: 0 24px 48px -18px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.12); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.pall { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); } .pall .pt { font-size: 10.5px; font-weight: 800; color: var(--faint); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 3px; }
+/* risk */
+.dd-expl { display: flex; align-items: center; gap: 20px; } .dd-expl b { font-size: 16px; } .dd-expl p { margin: 4px 0 0; font-size: 13px; color: var(--mute); line-height: 1.5; max-width: 760px; }
+.ddx { width: 220px; flex: none; } .ddp { stroke-dasharray: 320; stroke-dashoffset: 320; animation: ddraw 3.2s var(--ease) infinite; } @keyframes ddraw { 60%, 100% { stroke-dashoffset: 0; } }
+/* diversify */
+.mixp { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+.mixp button { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--chip); color: var(--ink); cursor: pointer; text-align: left; transition: transform .3s var(--ease), border-color .3s, box-shadow .3s; }
+.mixp button:hover { transform: translateY(-3px); border-color: var(--line-hi); box-shadow: 0 14px 26px -16px var(--glow); } .mixp b { font-size: 14px; } .mixp small { font-size: 11.5px; color: var(--mute); }
+.mixi-g { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+.ba { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: center; }
+.bac { padding: 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--chip); display: flex; flex-direction: column; } .bac small { font-size: 11px; font-weight: 800; color: var(--faint); margin-bottom: 6px; }
+.bac b { font: 850 24px var(--m); } .bac span { font-size: 11.5px; color: var(--mute); margin-bottom: 8px; } .bac.mxb { border-color: rgba(var(--pos-bg), .5); box-shadow: 0 16px 30px -20px rgba(var(--pos-bg), .9); }
+.bav { font-weight: 900; color: var(--faint); }
+/* join */
+.stp { display: flex; align-items: stretch; gap: 10px; } .sar { align-self: center; font-size: 22px; color: var(--faint); }
+.sp { flex: 1; display: flex; flex-direction: column; gap: 5px; padding: 16px; border-radius: 16px; border: 1px solid var(--line); background: var(--chip); text-decoration: none; transition: transform .35s var(--ease), border-color .3s, box-shadow .35s; animation: rise .6s var(--ease) both; animation-delay: calc(var(--i) * 140ms + .2s); }
+.sp:hover { transform: translateY(-5px); border-color: var(--line-hi); box-shadow: 0 18px 34px -20px var(--glow); }
+.sn { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-weight: 900; color: #fff; background: linear-gradient(135deg, #FF8A3D, #A855F7); box-shadow: 0 8px 16px -8px #A855F7; } .sp b { font-size: 15px; } .sp small { font-size: 12px; color: var(--mute); line-height: 1.45; }
+.jc { background: radial-gradient(260px 150px at 100% 0%, color-mix(in srgb, var(--cc, #A855F7) 22%, transparent), transparent 70%), var(--card) !important; border-color: color-mix(in srgb, var(--cc, #A855F7) 35%, var(--line)) !important; }
+.jc .go { display: inline-flex; align-self: flex-start; margin-top: 10px; padding: 9px 16px; border-radius: 12px; font-weight: 800; color: #fff !important; background: var(--cc, #A855F7); box-shadow: 0 10px 22px -10px var(--cc, #A855F7); transition: transform .3s var(--ease); }
+.jc:hover .go { transform: translateX(4px); } .jc .ico { box-shadow: 0 12px 24px -10px var(--cc, #A855F7); }
+.faq details { border: 1px solid var(--line); border-radius: 14px; background: var(--chip); margin-top: 8px; transition: border-color .3s; overflow: hidden; }
+.faq details[open] { border-color: var(--line-hi); } .faq summary { cursor: pointer; padding: 13px 16px; font-weight: 750; font-size: 14px; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+.faq summary::-webkit-details-marker { display: none; } .faq summary::after { content: "+"; font-size: 20px; color: var(--acc); transition: transform .3s var(--ease); } .faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { margin: 0; padding: 0 16px 14px; font-size: 13px; color: var(--mute); line-height: 1.6; animation: fade .35s ease; }
+/* about */
+.tl { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; padding-top: 18px; }
+.tl::before { content: ""; position: absolute; left: 4%; right: 4%; top: 37px; height: 3px; border-radius: 3px; background: linear-gradient(90deg, #22D3EE, #A855F7, #FF5E7E, #FF8A3D); opacity: .7; }
+.tl-i { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 5px; animation: rise .6s var(--ease) both; }
+.tl-i:nth-child(2) { animation-delay: .1s; } .tl-i:nth-child(3) { animation-delay: .2s; } .tl-i:nth-child(4) { animation-delay: .3s; } .tl-i:nth-child(5) { animation-delay: .4s; } .tl-i:nth-child(6) { animation-delay: .5s; }
+.tl-i i { font-style: normal; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-size: 18px; background: var(--card-solid); border: 2px solid var(--line-hi); box-shadow: 0 8px 18px -8px var(--glow); position: relative; z-index: 1; }
+.tl-i b { font-size: 13px; } .tl-i span { font-size: 11.5px; color: var(--mute); line-height: 1.4; } .tl-i.nx i { border-style: dashed; animation: lg-pulse 2.4s ease-in-out infinite; }
+.pts .pt { border: 1px solid var(--line); border-radius: 16px; padding: 14px; background: radial-gradient(200px 120px at 0% 0%, rgba(168,85,247,.14), transparent 70%), var(--chip); transition: transform .35s var(--ease), box-shadow .35s; }
+.pts .pt:hover { transform: translateY(-4px); box-shadow: 0 18px 34px -20px var(--glow); } .pts .pt .e { font-size: 24px; width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: linear-gradient(135deg, rgba(255,138,61,.25), rgba(168,85,247,.25)); flex: none; }
+/* responsive */
+@media (max-width: 1100px) { .trophies .tro { grid-template-columns: repeat(3, minmax(0, 1fr)); } .bgrid.four { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mixi-g { grid-template-columns: 1fr; } .tl { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 22px; } .tl::before { display: none; } }
+@media (max-width: 899px) {
+  .sd-hero { margin: -12px -12px 12px; padding: 18px 16px 30px; } .sh-nav { display: none; } .sh-l { align-items: flex-start; } .sh-l h2 { font-size: 21px; } .sd-hero { grid-template-columns: 1fr; } .sh-r { width: 100%; flex-direction: row; justify-content: flex-start; align-items: center; } .sh-cagr { text-align: left; } .sh-cagr b { font-size: 30px; }
+  .sd-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .sd-tabs button { flex: none; }
+  .calm { grid-template-columns: 1fr; } .bgrid, .bgrid.four { grid-template-columns: 1fr; }
+  .trophies .tro { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rr { grid-template-columns: 22px 96px 1fr 58px; gap: 8px; } .rn { font-size: 11.5px; }
+  .dd-expl { flex-direction: column; align-items: flex-start; } .ddx { width: 180px; }
+  .mixp { grid-template-columns: 1fr; } .ba { grid-template-columns: 1fr; } .bav { text-align: center; }
+  .stp { flex-direction: column; } .sar { transform: rotate(90deg); align-self: center; }
+  .tl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 </style>
 </head>
 <body>
@@ -856,6 +956,16 @@ html.ocean .wl-go { color: #0E5A8A; }
         <p><strong>About the data:</strong> BTC HurricaneX: backtest Jan 2024 – Oct 2026 and ETH Polar Wave: Jan 2024 – Oct 2026 (USD, Delta Exchange India). Nifty Typhoon Shield: Jan 2022 – Sep 2026 and Nifty Current Rider: Jan 2022 – Sep 2026 (INR, NSE F&amp;O). CAGR and drawdown are net of costs; other P&amp;L figures are gross. Tradetron reports partial data coverage on all four runs.</p>
         <p>© 2026 BlueWave Algo · <strong>Official journal</strong>: <a href="https://journal.bluewavealgo.in/" target="_blank" rel="noopener">journal.bluewavealgo.in</a> · Any other copy of this page is not official.</p>
       </div>
+    
+      <div class="c full rise tl-card" style="--d:2"><div class="h">🌊 The BlueWave journey <span class="s">· how we got here and what is next</span></div>
+        <div class="tl">
+          <div class="tl-i"><i>📊</i><b>Jan 2022</b><span>Backtest history begins for the Nifty strategies</span></div>
+          <div class="tl-i"><i>🌐</i><b>Mar 2026</b><span>bluewavealgo.in is registered</span></div>
+          <div class="tl-i"><i>🚀</i><b>Oct 2026</b><span>YouTube, Instagram and Telegram launch, and the Strategy Journal goes live</span></div>
+          <div class="tl-i"><i>✨</i><b>Nov 2026</b><span>4 strategies live on Tradetron, and the journal gets its new look</span></div>
+          <div class="tl-i"><i>🏠</i><b>Dec 2026</b><span>BlueWave home page and installable apps</span></div>
+          <div class="tl-i nx"><i>🔭</i><b>Next</b><span>More strategies, Marine TechSync and Sea Days Ledger</span></div>
+        </div></div>
     </div>
   </section>
 
@@ -995,6 +1105,152 @@ const globe = (() => {
 
 /* ================= OVERVIEW ================= */
 
+
+/* ===================== TAB UPGRADES (Dec 2026) ===================== */
+let SD_TAB = 'perf', LB_CONF = 0;
+function calmOf(s) { const sc = Math.max(5, Math.min(95, Math.round(100 - s.dd * 120 - (1 - s.up / s.n) * 80)));
+  const lab = sc >= 60 ? ['Calm', '#10B981'] : sc >= 48 ? ['Steady', '#22D3EE'] : sc >= 38 ? ['Lively', '#F59E0B'] : ['Adventurous', '#F43F5E']; return { sc, lab: lab[0], col: lab[1] }; }
+function monthlyDip(roi) { let c = 0, pk = 0, dd = 0; roi.forEach(v => { c += v; pk = Math.max(pk, c); dd = Math.max(dd, pk - c); }); return dd; }
+/* generic ₹ calculator */
+function calcBox(box, s, amts) { const A = amts || [50000, 100000, 500000, 1000000]; let a = box._amt || 100000;
+  const draw = () => { box._amt = a; let c = 0; const pts = [a, ...s.roi.map(v => a * (1 + (c += v)))], fin = pts[pts.length - 1];
+    const W = Math.max(240, box.clientWidth - 10 || 300), H = 110, mn = Math.min(...pts), mx = Math.max(...pts), X = i => i / (pts.length - 1) * W, Y = v => H - 6 - (v - mn) / (mx - mn || 1) * (H - 14);
+    const d = pts.map((v, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)} ${Y(v).toFixed(1)}`).join(''), id = 'cb' + (++_lid);
+    box.innerHTML = `<div class="lk-chips amt">${A.map(x => `<button data-a="${x}" class="${x === a ? 'on' : ''}">${x >= 100000 ? '₹' + x / 100000 + ' lakh' : '₹' + x / 1000 + 'K'}</button>`).join('')}</div>
+      <div class="lk-from" style="margin-top:12px">${inr(a)} following <b style="color:${s.hex}">${NMF(s)}</b> from ${mlong(s.months[0])} to ${mlong(s.last_full)} would have become</div>
+      <div class="lk-big" style="--c:${s.hex}">₹0</div><div class="lk-gain"><span class="pos">+${inr(fin - a)}</span> profit · <b>${(fin / a).toFixed(1)}×</b> the amount · backtest, scaled to your amount</div>
+      <svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" preserveAspectRatio="none" aria-hidden="true" style="margin-top:8px"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${s.hex}" stop-opacity=".45"/><stop offset="1" stop-color="${s.hex}" stop-opacity="0"/></linearGradient></defs><path d="${d}L${W} ${H}L0 ${H}Z" fill="url(#${id})"/><path class="lkl" d="${d}" fill="none" stroke="${s.hex}" stroke-width="3" stroke-linejoin="round"/></svg>`;
+    countUp(box.querySelector('.lk-big'), fin, v => inr(v), 1200); const l = box.querySelector('.lkl'); if (l) drawIn(l, 0);
+    box.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { a = +b.dataset.a; draw(); }); };
+  draw(); }
+/* mini chart of one dip: from the month before it started, down to the low and back up */
+function bounceSVG(s, d, W = 260, H = 96) { const i0 = Math.max(0, s.months.indexOf(d.start) - 1), i1 = d.rec ? s.months.indexOf(d.rec) : s.months.length - 1, it = s.months.indexOf(d.trough);
+  if (i0 < 0 || i1 < i0) return ''; let c = 0; const cum = s.roi.map(v => c += v).slice(i0, i1 + 1); if (cum.length < 2) return '';
+  const mn = Math.min(...cum), mx = Math.max(...cum), X = i => 8 + i / (cum.length - 1) * (W - 16), Y = v => 8 + (1 - (v - mn) / (mx - mn || 1)) * (H - 22);
+  const pth = cum.map((v, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)} ${Y(v).toFixed(1)}`).join(''), ti = Math.max(0, it - i0);
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" aria-hidden="true"><line x1="8" x2="${W - 8}" y1="${Y(cum[0]).toFixed(1)}" y2="${Y(cum[0]).toFixed(1)}" stroke="var(--faint)" stroke-dasharray="3 4" opacity=".6"/><path class="bnc" d="${pth}" fill="none" stroke="${s.hex}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${X(Math.min(ti, cum.length - 1)).toFixed(1)}" cy="${Y(cum[Math.min(ti, cum.length - 1)]).toFixed(1)}" r="5" fill="var(--neg)" stroke="#fff" stroke-width="2"/>${d.ok ? `<circle cx="${X(cum.length - 1).toFixed(1)}" cy="${Y(cum[cum.length - 1]).toFixed(1)}" r="5" fill="var(--pos)" stroke="#fff" stroke-width="2"/>` : ''}<text x="8" y="${H - 2}" font-size="10" style="fill:var(--faint)">${ml(s.months[i0])}</text><text x="${W - 8}" y="${H - 2}" font-size="10" text-anchor="end" style="fill:var(--faint)">${ml(s.months[i1])}</text></svg>`; }
+const monthsBetween = (a, b) => (+b.slice(0, 4) - +a.slice(0, 4)) * 12 + (+b.slice(5, 7) - +a.slice(5, 7));
+
+/* ---------- 1–4 Strategies ---------- */
+function upDetail() {
+  const D = $('st-detail'), s = DATA[SEL]; if (!D || !s) return; const st = streaks(s), y = ytd(s), r2d = s.cagr / s.dd, cm = calmOf(s);
+  const hd = D.querySelector('.sd-hd'); if (!hd) return;
+  const hero = el('div', 'sd-hero'); hero.style.setProperty('--c', s.hex);
+  hero.innerHTML = `<button type="button" class="sh-nav prev" aria-label="Previous strategy">‹</button><button type="button" class="sh-nav next" aria-label="Next strategy">›</button>
+    <div class="sh-l">${slogo(s, 66)}<div><small>STRATEGY ${SEL + 1} OF ${DATA.length}</small><h2>${esc(NMF(s))}</h2><p>${DESC(s)}</p>
+    <div class="sh-b">${mkt(s)}<span class="kb fire">🔥 ${st.cur}-month streak<small>best ${st.best}</small></span><span class="kb ytd ${y.v < 0 ? 'neg' : 'pos'}">${y.y} so far <b>${pct(y.v)}</b></span><span class="kb r2d">${r2d.toFixed(1)}× return per dip</span></div></div></div>
+    <div class="sh-r"><div class="sh-cagr"><b>0%</b><small>CAGR · backtest</small></div></div><div class="sh-cta">${subBtn(s, 'Subscribe on Tradetron', true)}</div>
+    <div class="sh-dots">${DATA.map((x, i) => `<i class="${i === SEL ? 'on' : ''}" style="--c:${x.hex}"></i>`).join('')}</div>`;
+  hd.replaceWith(hero); countUp(hero.querySelector('.sh-cagr b'), s.cagr * 100, v => v.toFixed(1) + '%');
+  hero.querySelector('.prev').onclick = () => stepStrat(-1); hero.querySelector('.next').onclick = () => stepStrat(1);
+  // group existing content into panes
+  const kids = [...D.children].filter(x => x !== hero), heads = kids.filter(x => x.classList.contains('h'));
+  const P = { perf: [], month: [], year: [] }; let cur = 'perf';
+  kids.forEach(x => { if (x.classList.contains('h')) { const t = x.textContent; cur = /Month by month/.test(t) ? 'month' : /Best and toughest/.test(t) ? 'year' : 'perf'; } P[cur].push(x); });
+  const tabs = el('div', 'sd-tabs'); const T = [['perf', '📈 Performance'], ['month', '🗓️ Monthly'], ['year', '⭐ Yearly'], ['calc', '₹ Calculator'], ['risk', '🛡️ Risk']];
+  tabs.innerHTML = T.map(([k, l]) => `<button type="button" data-p="${k}">${l}</button>`).join(''); hero.after(tabs);
+  const panes = {}; let last = tabs;
+  T.forEach(([k]) => { const pn = el('div', 'sd-pane'); pn.dataset.p = k; (P[k] || []).forEach(x => pn.append(x)); last.after(pn); last = pn; panes[k] = pn; });
+  calcBox(panes.calc, s);
+  const dds = (s.dds || []).slice(0, 3);
+  panes.risk.innerHTML = `<div class="calm" style="--cc:${cm.col}"><div><small>Calm-o-meter</small><b>${cm.lab}</b><span>Based on its deepest dip (${(s.dd * 100).toFixed(1)}%) and how often a month ends red (${s.n - s.up} of ${s.n}).</span></div><div class="cmeter"><i style="--w:${cm.sc}%"></i><em>Adventurous</em><em>Lively</em><em>Steady</em><em>Calm</em></div></div>
+    <div class="h" style="margin:14px 0 8px">Deepest dips and how they bounced back</div><div class="bgrid">${dds.map(d => `<div class="bcard"><div class="bh"><b class="neg">−${d.pct.toFixed(1)}%</b><span>${ml(d.start)} → ${ml(d.rec || s.last_full)}</span></div>${bounceSVG(s, d)}<small>${d.ok ? (monthsBetween(d.start, d.rec) < 1 ? 'Back to its peak within the same month' : `Back to its peak in ${monthsBetween(d.start, d.rec)} month${monthsBetween(d.start, d.rec) === 1 ? '' : 's'}`) : 'Still climbing back'}</small></div>`).join('')}</div>`;
+  const show = k => { SD_TAB = k; tabs.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.p === k)); Object.entries(panes).forEach(([kk, pn]) => pn.hidden = kk !== k);
+    if (k === 'risk') panes.risk.querySelectorAll('.bnc').forEach((b, i) => drawIn(b, i * 150)); if (k === 'calc') calcBox(panes.calc, s); };
+  tabs.querySelectorAll('button').forEach(b => b.onclick = () => show(b.dataset.p)); show(SD_TAB);
+  if (!D._sw) { D._sw = 1; let x0 = null, y0 = 0; D.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    D.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null; if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.6 && !e.target.closest('svg,.lk-chips,.sd-tabs')) stepStrat(dx < 0 ? 1 : -1); }, { passive: true }); }
+}
+function stepStrat(d) { SEL = (SEL + d + DATA.length) % DATA.length; document.querySelectorAll('#st-grid .st-tile').forEach((x, j) => x.classList.toggle('sel', j === SEL)); detail(); }
+
+/* ---------- 5–7 Leaderboard ---------- */
+function upLeader() {
+  const g = document.querySelector('#tab-leaderboard .g'); if (!g) return;
+  if (!$('lb-troph')) { g.insertAdjacentHTML('afterbegin', `<div class="c full rise trophies" style="--d:0" id="lb-troph"></div><div class="c full rise race" style="--d:1"><div class="h">🏁 The race <span class="s">· total return on capital, month by month</span><div class="r"><button type="button" class="pill on" id="race-go">▶ Watch the race</button></div></div><div class="race-m" id="race-m"></div><div class="race-b" id="race-b"></div></div>`); $('race-go').onclick = race; raceFrame(ALLM.length - 1); }
+  const by = f => [...DATA].sort(f)[0], sk = DATA.map(x => streaks(x).best);
+  const T = [['🏆', 'Highest CAGR', by((a, b) => b.cagr - a.cagr), x => (x.cagr * 100).toFixed(1) + '%'], ['🎯', 'Most consistent', by((a, b) => b.up / b.n - a.up / a.n), x => Math.round(x.up / x.n * 100) + '% green months'],
+    ['🛡️', 'Smallest dip', by((a, b) => a.dd - b.dd), x => (x.dd * 100).toFixed(1) + '% max dip'], ['🔥', 'Longest streak', DATA[sk.indexOf(Math.max(...sk))], x => streaks(x).best + ' green months in a row'], ['⚡', 'Best single month', by((a, b) => b.best[0] - a.best[0]), x => pct(x.best[0], 0) + ' · ' + ml(x.best[1])]];
+  $('lb-troph').innerHTML = `<div class="h">Trophy cabinet <span class="s">· a winner in every category</span></div><div class="tro">${T.map(([e, l, x, f], i) => `<a class="tr" href="#strategies" data-strat="${x.i}" style="--c:${x.hex};--i:${i}"><span class="te">${e}</span><small>${l}</small>${slogo(x, 34)}<b>${esc(NMF(x))}</b><em>${f(x)}</em></a>`).join('')}</div>`;
+  if (!RM && Date.now() - LB_CONF > 10000) { LB_CONF = Date.now(); confetti($('lb-pod')); }
+}
+function confetti(box) { if (!box) return; const w = box.closest('.c'); if (!w) return; const L = el('div', 'confetti'); const C = ['#FF8A3D', '#FF5E7E', '#A855F7', '#22D3EE', '#FDE047', '#10B981'];
+  L.innerHTML = Array.from({ length: 46 }, (_, i) => `<i style="left:${Math.random() * 100}%;background:${C[i % C.length]};--dx:${(Math.random() * 160 - 80).toFixed(0)}px;--r:${(Math.random() * 720 - 360).toFixed(0)}deg;animation-delay:${(Math.random() * .5).toFixed(2)}s;width:${6 + Math.random() * 5}px;height:${8 + Math.random() * 8}px"></i>`).join('');
+  w.append(L); setTimeout(() => L.remove(), 3200); }
+let RACE_T = null;
+function raceFrame(mi) { const box = $('race-b'); if (!box) return; const m = ALLM[mi];
+  const vals = DATA.map(x => { let c = 0, on = false; x.months.forEach((mm, i) => { if (mm <= m) { c += x.roi[i]; on = true; } }); return { x, v: c, on }; });
+  const mx = Math.max(.2, ...vals.map(v => v.v)), order = [...vals].sort((a, b) => b.v - a.v);
+  if (!box.children.length) box.innerHTML = DATA.map(x => `<div class="rr" data-i="${x.i}" style="--c:${x.hex}">${slogo(x, 26)}<span class="rn">${esc(NMF(x))}</span><div class="rbar"><i></i></div><b class="rv">0%</b></div>`).join('');
+  order.forEach((o, r) => { const row = box.querySelector(`[data-i="${o.x.i}"]`); row.style.transform = `translateY(${r * 46}px)`; row.classList.toggle('off', !o.on); row.querySelector('i').style.width = Math.max(1, o.v / mx * 100) + '%'; row.querySelector('.rv').textContent = o.on ? pct(o.v, 0) : 'not started'; });
+  $('race-m').innerHTML = `<b>${mlong(m)}</b>`; }
+function race() { clearInterval(RACE_T); let i = 0; const b = $('race-go'); b.textContent = '⏸ Racing…'; RACE_T = setInterval(() => { raceFrame(i); if (++i >= ALLM.length) { clearInterval(RACE_T); b.textContent = '↺ Replay the race'; } }, RM ? 1 : 150); }
+
+/* ---------- 8–10 Calendar ---------- */
+function upCal() {
+  const wrap = $('cal-wrap'); if (!wrap) return; let rb = $('cal-ribbon'); if (!rb) { wrap.insertAdjacentHTML('afterend', '<div class="cal-ribbon" id="cal-ribbon"></div>'); rb = $('cal-ribbon'); }
+  const V = view(); if (!V.months.length) { rb.innerHTML = ''; return; } const ys = [...new Set(V.months.map(m => m.slice(0, 4)))].sort().reverse();
+  rb.innerHTML = ys.map((y, k) => { const ix = V.months.map((m, i) => m.startsWith(y) ? i : -1).filter(i => i >= 0), g = ix.filter(i => V.roi[i] > 0).length, bi = ix.reduce((a, i) => V.roi[i] > V.roi[a] ? i : a, ix[0]), tot = ix.reduce((a, i) => a + V.roi[i], 0);
+    return `<div class="yrb" style="--i:${k}"><b>${y}${ix.length < 12 ? '<small> · ' + ix.length + ' months</small>' : ''}</b><span class="${tot < 0 ? 'neg' : 'pos'} yv">${pct(tot)}</span><span class="yg"><i style="--w:${(g / ix.length * 100).toFixed(0)}%"></i>${g}/${ix.length} green</span><span class="ys">⭐ ${MON[+V.months[bi].slice(5) - 1]} ${pct(V.roi[bi], 0)}</span></div>`; }).join('');
+  const pop = $('cal-pop'); if (pop && !pop._ob) { pop._ob = new MutationObserver(() => { if (pop.hidden || pop.querySelector('.pall')) return; const t = pop.querySelector('.t'); if (!t) return;
+      const ym = ALLM.find(m => mlong(m) === t.textContent.trim()); if (!ym) return; const W = view(); if (!W.single) return;
+      const rows = DATA.filter(x => x !== W.single).map(x => { const k = x.months.indexOf(ym); return `<div class="s"><i class="sdot" style="background:${x.hex}"></i>${x.short}<b class="${k < 0 ? '' : x.roi[k] < 0 ? 'neg' : 'pos'}" style="margin-left:auto;padding-left:10px">${k < 0 ? '–' : pct(x.roi[k])}</b></div>`; }).join('');
+      pop.insertAdjacentHTML('beforeend', `<div class="pall"><div class="pt">Other strategies this month</div>${rows}</div>`); });
+    pop._ob.observe(pop, { childList: true, attributes: true, attributeFilter: ['hidden'] }); }
+}
+
+/* ---------- 11–13 Risk ---------- */
+function upRisk() {
+  const tab = $('tab-risk'); if (!tab) return;
+  if (!$('dd-expl')) $('risk-cards').insertAdjacentHTML('beforebegin', `<div class="g" style="margin-bottom:14px"><div class="c full rise dd-expl" id="dd-expl" style="--d:0"><svg viewBox="0 0 220 80" class="ddx" aria-hidden="true"><line x1="10" x2="210" y1="22" y2="22" stroke="var(--faint)" stroke-dasharray="3 4"/><path d="M10 40 L50 22 L80 34 L110 62 L140 46 L170 30 L210 14" fill="none" stroke="url(#ddxg)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="ddp"/><defs><linearGradient id="ddxg" x1="0" x2="1"><stop offset="0" stop-color="#22D3EE"/><stop offset=".5" stop-color="#F43F5E"/><stop offset="1" stop-color="#10B981"/></linearGradient></defs><circle cx="110" cy="62" r="5" fill="#F43F5E"/><circle cx="170" cy="30" r="5" fill="#10B981"/></svg><div><b>What is a drawdown?</b><p>It is how far a strategy falls from its last high point before it climbs back. Every strategy has them. What matters is how deep they go and how quickly they recover, which is exactly what this page shows.</p></div></div></div>`);
+  document.querySelectorAll('#risk-cards .risk-card').forEach((c, i) => { const x = DATA[i]; if (!x || c.querySelector('.calm')) return; const cm = calmOf(x);
+    c.querySelector('.lbl').insertAdjacentHTML('afterend', `<div class="calm sm" style="--cc:${cm.col}"><div><small>Calm-o-meter</small><b>${cm.lab}</b></div><div class="cmeter"><i style="--w:${cm.sc}%"></i></div></div>`); });
+  let bb = $('bounce'); if (!bb) { $('dip-list').closest('.g').insertAdjacentHTML('beforebegin', '<div class="g" style="margin-top:14px"><div class="c full rise" id="bounce" style="--d:4"></div></div>'); bb = $('bounce'); }
+  bb.innerHTML = `<div class="h">↗️ Bounce-back meter <span class="s">· the deepest dip of each strategy, and how it climbed back to its peak</span></div><div class="bgrid four">${DATA.map(x => { const d = (x.dds || [])[0]; if (!d) return ''; const mo = d.rec ? monthsBetween(d.start, d.rec) : null;
+    return `<div class="bcard" style="--c:${x.hex}"><div class="bh">${slogo(x, 22)}<b>${esc(x.short)}</b><span class="neg" style="margin-left:auto">−${d.pct.toFixed(1)}%</span></div>${bounceSVG(x, d)}<small>${d.ok ? (mo < 1 ? `${ml(d.start)} · back to peak <b class="pos">within the month</b>` : `${ml(d.start)} → back to peak by ${ml(d.rec)} · <b class="pos">${mo} month${mo === 1 ? '' : 's'}</b>`) : `Started ${ml(d.start)} · still climbing back`}</small></div>`; }).join('')}</div>`;
+  bb.querySelectorAll('.bnc').forEach((b, i) => drawIn(b, 200 + i * 150));
+}
+
+/* ---------- 14–16 Diversify ---------- */
+const MIXP_ = () => [['🌿 Steady', 'All 4 strategies, 1× each', DATA.map(x => x.i), {}], ['⚖️ Balanced', 'Crypto 1× + Nifty 2×', DATA.map(x => x.i), Object.fromEntries(DATA.filter(x => x.cur === 'INR').map(x => [x.i, 2]))], ['🚀 Growth', 'Top 2 by CAGR, 2× each', [...DATA].sort((a, b) => b.cagr - a.cagr).slice(0, 2).map(x => x.i), 'two']];
+function upDiv() {
+  const mc = $('mix-chips'); if (!mc) return; const card = mc.closest('.c');
+  if (!$('mixp')) { mc.insertAdjacentHTML('beforebegin', `<div class="mixp" id="mixp">${MIXP_().map((p, i) => `<button type="button" data-i="${i}"><b>${p[0]}</b><small>${p[1]}</small></button>`).join('')}</div>`);
+    $('mixp').querySelectorAll('button').forEach(b => b.onclick = () => { const p = MIXP_()[+b.dataset.i]; PICK.sel = new Set(p[2]); PICK.mult = DATA.map(x => p[3] === 'two' ? (p[2].includes(x.i) ? 2 : 1) : (p[3][x.i] || 1)); rDiversify(); setTimeout(() => card.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' }), 60); }); }
+  if (!$('mixi')) { card.insertAdjacentHTML('afterend', '<div class="c full rise mixi" id="mixi" style="--d:3"></div>'); const st = $('mix-stats'); if (st) new MutationObserver(() => { clearTimeout(st._t); st._t = setTimeout(mixInsight, 120); }).observe(st, { childList: true, subtree: true }); }
+  mixInsight();
+}
+let MIXA = 200000;
+function mixInsight() { const box = $('mixi'); if (!box) return; const V = view(); if (!V.months.length) { box.innerHTML = ''; return; }
+  const fin = MIXA * (1 + V.roi.reduce((a, b) => a + b, 0)), many = V.sel.length > 1;
+  let cmp = '';
+  if (many) { const singles = V.sel.map(x => { const r = V.months.map(m => x.roi[x.months.indexOf(m)]); return { red: r.filter(v => v < 0).length, dip: monthlyDip(r) }; });
+    const avgRed = singles.reduce((a, b) => a + b.red, 0) / singles.length, avgDip = singles.reduce((a, b) => a + b.dip, 0) / singles.length, mRed = V.roi.filter(v => v < 0).length, mDip = monthlyDip(V.roi);
+    cmp = `<div class="ba"><div class="bac one"><small>One strategy on its own (average)</small><b>${avgRed.toFixed(1)}</b><span>red months out of ${V.months.length}</span><b>${(avgDip * 100).toFixed(1)}%</b><span>deepest monthly dip</span></div><div class="bav">vs</div><div class="bac mxb"><small>Your mix</small><b class="pos">${mRed}</b><span>red months out of ${V.months.length}</span><b class="pos">${(mDip * 100).toFixed(1)}%</b><span>deepest monthly dip</span></div></div>`; }
+  else cmp = '<div class="note" style="margin-top:10px">Tick 2 or more strategies above (or tap a preset) to see how mixing changes the ride.</div>';
+  box.innerHTML = `<div class="mixi-g"><div><div class="h">₹ Your mix in rupees <span class="s">· backtest, scaled to your amount</span></div><div class="lk-chips amt">${[100000, 200000, 500000, 1000000].map(x => `<button data-a="${x}" class="${x === MIXA ? 'on' : ''}">₹${x / 100000} lakh</button>`).join('')}</div>
+    <div class="lk-from" style="margin-top:12px">${inr(MIXA)} ${many ? 'split across' : 'following'} <b>${esc(V.single ? NMF(V.single) : V.name)}</b> from ${mlong(V.months[0])} to ${mlong(V.last_full)} would have become</div><div class="lk-big" style="--c:#10B981">₹0</div><div class="lk-gain"><span class="pos">+${inr(fin - MIXA)}</span> profit · <b>${(fin / MIXA).toFixed(1)}×</b> the amount</div></div>
+    <div><div class="h">🧩 Why mixing helps <span class="s">· same months, side by side</span></div>${cmp}</div></div>`;
+  countUp(box.querySelector('.lk-big'), fin, v => inr(v), 1200);
+  box.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { MIXA = +b.dataset.a; mixInsight(); }); }
+
+/* ---------- 17–19 Join ---------- */
+function upJoin() { const t = $('tab-join'); if (!t || $('join-steps')) return;
+  $('join-cards').insertAdjacentHTML('beforebegin', `<div class="g" style="margin-bottom:14px"><div class="c full rise steps" id="join-steps" style="--d:0"><div class="h">🚀 How to start in 3 steps</div><div class="stp">
+    <a class="sp" href="https://t.me/bluewave_algo" target="_blank" rel="noopener" style="--i:0"><span class="sn">1</span><b>Join Telegram</b><small>Get monthly updates and ask your questions in the community.</small></a><span class="sar">→</span>
+    <a class="sp" href="#strategies" data-go="strategies" style="--i:1"><span class="sn">2</span><b>Pick a strategy</b><small>Compare results, dips and streaks here in the journal, or build a mix.</small></a><span class="sar">→</span>
+    <a class="sp" href="#strategies" data-go="strategies" style="--i:2"><span class="sn">3</span><b>Subscribe on Tradetron</b><small>Connect your broker on Tradetron and let the strategy run automatically.</small></a></div></div></div>`);
+  const last = t.querySelector('.g:last-of-type');
+  const FAQ = [['Do I need a broker account?', 'Yes. Tradetron places the trades in your own account. Nifty strategies need an F&amp;O-enabled broker that Tradetron supports, and the crypto strategies run on Delta Exchange India.'],
+    ['Is it fully automated?', 'Yes. Once you subscribe and deploy a strategy on Tradetron, it places entries and exits by its rules. You can pause or stop it from your Tradetron dashboard at any time.'],
+    ['How much capital do I need?', 'Each strategy shows the capital its backtest used, for example ₹1.00L or $300. The margin you actually need depends on your broker and current lot sizes.'],
+    ['Can I run more than one strategy?', 'Yes, and it can make the ride smoother. Use the Diversify tab to see how a mix of strategies would have behaved together.'],
+    ['Do you share the strategy logic?', 'No. The rules stay private so the strategies cannot be copied. This journal shows their complete monthly backtest results instead.'],
+    ['Where can I ask a question?', 'Join the Telegram community and message us there. You never need to share your phone number with us.']];
+  last.insertAdjacentHTML('afterend', `<div class="g" style="margin-top:14px"><div class="c full rise faq" style="--d:7"><div class="h">❓ Frequently asked questions</div>${FAQ.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></div>`); }
+
+/* wrap the tab renderers (must run before RENDER is built) */
+{ const w = (f, up) => function () { const r = f.apply(this, arguments); try { up(); } catch (e) { console.error(e); } return r; };
+  detail = w(detail, upDetail); rLeaderboard = w(rLeaderboard, upLeader); rCalendar = w(rCalendar, upCal); rRisk = w(rRisk, upRisk); rDiversify = w(rDiversify, upDiv); rJoin = w(rJoin, upJoin); }
 /* ===================== OVERVIEW UPGRADES (Dec 2026) ===================== */
 let OVF = 'all'; const CMP = new Set(); let LK = { s: null, a: 100000 };
 const ovSel = () => DATA.filter(s => OVF === 'all' || s.cur === OVF);
