@@ -555,6 +555,66 @@ html[data-theme="day"] .cal .cc .star { color: #CA8A04; text-shadow: none; }
 @media (max-width: 899px) { #cal-cur { margin-left: 0; } }
 
 .mstats b .rs { display: block; margin-top: 2px; font-size: 11px; }
+
+/* ===================== GLOSSY THEME (Dec 2026) ===================== */
+html[data-theme="night"] {
+  --bg: radial-gradient(1000px 640px at 92% -8%, #5B2391 0%, transparent 60%), radial-gradient(800px 600px at 0% 105%, rgba(37,99,235,.28) 0%, transparent 60%), linear-gradient(180deg, #120A26, #0D0820);
+  --card: radial-gradient(130% 70% at 50% -22%, rgba(255,255,255,.13), rgba(255,255,255,0) 62%), linear-gradient(180deg, rgba(255,255,255,.075), rgba(255,255,255,.022));
+  --line: rgba(214,190,255,.16); --shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 20px 44px -24px rgba(0,0,0,.9);
+}
+html[data-theme="day"] {
+  --bg: radial-gradient(900px 520px at 92% -10%, #FFE2CF 0%, transparent 60%), radial-gradient(860px 620px at 6% -4%, #EADFFF 0%, transparent 55%), linear-gradient(180deg, #F6F1FB, #F3EDF6);
+  --bg-solid: #F5F0F9; --side: rgba(255,255,255,.72);
+  --card: radial-gradient(130% 70% at 50% -22%, rgba(255,255,255,1), rgba(255,255,255,0) 62%), linear-gradient(180deg, #FFFFFF 0%, #FBF9FF 100%);
+  --line: rgba(109,40,217,.11); --shadow: inset 0 1px 0 rgba(255,255,255,1), 0 12px 30px -18px rgba(76,29,149,.32), 0 2px 6px -2px rgba(20,15,43,.06);
+}
+html[data-theme="day"] .side { -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.c { border-radius: 20px; }
+:where(.c) { transition: transform .45s var(--ease), box-shadow .45s var(--ease), border-color .3s; }
+@media (hover: hover) { :where(.c):not(.welcome):hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--c, #A855F7) 45%, var(--line)); box-shadow: var(--shadow), 0 26px 50px -26px color-mix(in srgb, var(--c, #A855F7) 85%, transparent); } }
+.nav.on { text-shadow: 0 1px 2px rgba(0,0,0,.15); }
+.nav-pill { background: linear-gradient(100deg, #FF8A3D, #FF5E7E 55%, #A855F7); box-shadow: 0 12px 26px -12px #FF5E7E, inset 0 1px 0 rgba(255,255,255,.35); }
+/* welcome banner */
+.welcome { grid-column: span 12; display: flex; align-items: center; justify-content: space-between; gap: 22px; padding: 28px 30px; color: #fff; overflow: hidden; border: 0;
+  background: radial-gradient(520px 260px at 88% -12%, rgba(255,255,255,.28), transparent 60%), linear-gradient(115deg, #4C1D95 0%, #7C3AED 38%, #DB2777 72%, #F97316 100%); box-shadow: 0 24px 50px -26px rgba(124,58,237,.75), inset 0 1px 0 rgba(255,255,255,.3); }
+html[data-theme="night"] .welcome { background: radial-gradient(520px 260px at 88% -12%, rgba(255,255,255,.18), transparent 60%), linear-gradient(115deg, #2E1065 0%, #5B21B6 40%, #9D174D 75%, #C2410C 100%); }
+.welcome > * { position: relative; z-index: 1; }
+.wl-txt small { font-weight: 800; letter-spacing: .2em; font-size: 11px; opacity: .85; }
+.wl-txt h2 { margin: 5px 0 8px; font-size: 30px; letter-spacing: -.015em; line-height: 1.1; }
+.wl-txt p { margin: 0; opacity: .92; font-size: 14px; max-width: 540px; line-height: 1.5; }
+.wl-btns { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+.wl-go, .wl-tg { font: 800 13px var(--f); padding: 11px 18px; border-radius: 12px; text-decoration: none; transition: transform .3s var(--ease), box-shadow .3s; }
+.wl-go { background: #fff; color: #6D28D9; box-shadow: 0 10px 24px -10px rgba(0,0,0,.45); } .wl-tg { color: #fff; border: 1px solid rgba(255,255,255,.45); background: rgba(255,255,255,.1); }
+.wl-go:hover, .wl-tg:hover { transform: translateY(-2px); }
+.wl-stats { display: flex; gap: 12px; }
+.wl-stats div { padding: 14px 18px; min-width: 122px; border-radius: 16px; background: linear-gradient(180deg, rgba(255,255,255,.26), rgba(255,255,255,.08)); border: 1px solid rgba(255,255,255,.32); box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 12px 26px -16px rgba(0,0,0,.5); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: transform .35s var(--ease); }
+.wl-stats div:hover { transform: translateY(-4px); }
+.wl-stats b { display: block; font-size: 27px; font-weight: 850; letter-spacing: -.02em; } .wl-stats small { font-size: 11.5px; opacity: .9; }
+.wl-wave { position: absolute !important; left: 0; right: 0; bottom: 0; width: 100%; height: 90px; z-index: 0 !important; pointer-events: none; }
+.wl-wave path { fill: rgba(255,255,255,.09); animation: wlw 9s ease-in-out infinite alternate; transform-origin: center; } .wl-wave path + path { fill: rgba(255,255,255,.07); animation-duration: 12s; }
+@keyframes wlw { to { transform: translateX(-3%) scaleY(1.15); } }
+/* kpi tiles */
+.tiles { grid-column: span 12; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.tile { padding: 16px 18px; }
+.tile .tl { font-size: 12.5px; font-weight: 650; color: var(--mute); }
+.tile .tv { font: 850 31px/1 var(--f); letter-spacing: -.03em; margin: 8px 0 12px; }
+.tile .tb { height: 7px; border-radius: 9px; background: var(--chip); border: 1px solid var(--line); overflow: hidden; }
+.tile .tb i { display: block; height: 100%; width: var(--w); border-radius: 9px; background: linear-gradient(90deg, color-mix(in srgb, var(--c) 70%, #fff), var(--c)); box-shadow: 0 0 12px var(--c); animation: tbgrow 1.2s var(--ease) both .3s; }
+@keyframes tbgrow { from { width: 0; } }
+.tile .ts { font-size: 11.5px; color: var(--faint); margin-top: 9px; font-weight: 600; }
+/* overview grid */
+.eq { grid-column: span 8; } .feed { grid-column: span 4; }
+.ov-sec { grid-column: span 12; margin: 10px 2px -2px; font-size: 18px; font-weight: 800; letter-spacing: -.01em; } .ov-sec small { font-size: 12px; color: var(--faint); font-weight: 600; margin-left: 8px; }
+.kpis { grid-column: span 12; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.pod { grid-column: span 4; } .bars { grid-column: span 4; } .hero { grid-column: span 4; } .tree { grid-column: span 12; }
+.hero canvas { right: -90px; top: 10px; width: 280px; height: 280px; opacity: .9; }
+.hero .tags { max-width: 70%; }
+@media (max-width: 1280px) { .eq, .feed { grid-column: span 12; } .pod, .bars { grid-column: span 6; } .hero { grid-column: span 12; } .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 899px) {
+  .welcome { flex-direction: column; align-items: flex-start; padding: 22px; } .wl-txt h2 { font-size: 24px; } .wl-stats { width: 100%; } .wl-stats div { flex: 1; min-width: 0; padding: 10px 12px; } .wl-stats b { font-size: 21px; }
+  .tile .tv { font-size: 25px; } .pod, .bars { grid-column: span 12; }
+  .kpis { display: grid; overflow: visible; margin: 0; padding: 0; grid-template-columns: 1fr; } .kpis .k { flex: none; }
+}
 </style>
 </head>
 <body>
@@ -588,14 +648,22 @@ html[data-theme="day"] .cal .cc .star { color: #CA8A04; text-shadow: none; }
 
   <section class="tab" id="tab-overview" data-title="Strategy overview" data-sub="4 automated options strategies · Tradetron backtests · crypto to Oct 2026, Nifty to Sep 2026">
     <div class="g">
-      <div class="c hero rise" style="--d:0"><div class="h">Winning months <span class="s">· all 4 strategies</span></div>
-        <div class="big"><span id="ov-big">0</span>%<small>green</small></div><div class="sub" id="ov-sub"></div><canvas id="globe" width="640" height="640" aria-hidden="true"></canvas><div class="tags" id="ov-tags"></div></div>
+      <div class="c welcome rise" style="--d:0">
+        <div class="wl-txt"><small>WELCOME TO</small><h2>BlueWave Algo Journal</h2><p>Automated options strategies for Nifty, Bitcoin and Ethereum. Month-by-month Tradetron backtests, updated monthly.</p>
+          <div class="wl-btns"><a class="wl-go" href="#strategies" data-go="strategies">Explore strategies →</a><a class="wl-tg" href="https://t.me/bluewave_algo" target="_blank" rel="noopener">Join Telegram</a></div></div>
+        <div class="wl-stats"><div><b id="wl-win">0%</b><small>winning months</small></div><div><b id="wl-cagr">0%</b><small>best CAGR</small></div><div><b id="wl-n">0</b><small>live strategies</small></div></div>
+        <svg class="wl-wave" viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 C120 20 220 120 340 70 S520 20 600 60 L600 120 L0 120Z"/><path d="M0 92 C140 52 240 132 360 92 S520 52 600 86 L600 120 L0 120Z"/></svg>
+      </div>
+      <div class="tiles" id="ov-tiles"></div>
+      <div class="c eq rise" style="--d:3"><div class="h">Growth on capital <span class="s">· cumulative monthly return, % of capital</span><div class="r" id="eq-range"><button class="pill" data-r="12">1Y</button><button class="pill" data-r="24">2Y</button><button class="pill on" data-r="0">All</button></div></div><div class="lg" id="eq-lg"></div><div class="chart" id="eq-chart"></div></div>
+      <div class="c feed rise" style="--d:4"><div class="h">Latest results</div><div id="ov-feed"></div></div>
+      <h3 class="ov-sec rise" style="--d:5">Strategies <small>tap a card to see its full details</small></h3>
       <div class="kpis" id="ov-kpis"></div>
-      <div class="c eq rise" style="--d:4"><div class="h">Growth on capital <span class="s">· cumulative monthly return, % of capital</span><div class="r" id="eq-range"><button class="pill" data-r="12">1Y</button><button class="pill" data-r="24">2Y</button><button class="pill on" data-r="0">All</button></div></div><div class="lg" id="eq-lg"></div><div class="chart" id="eq-chart"></div></div>
-      <div class="c pod rise" style="--d:5"><div class="h">Leaderboard <span class="s">· backtest CAGR</span><div class="r"><a class="ghost" href="#leaderboard" data-go="leaderboard">Open →</a></div></div><div id="ov-pod"></div></div>
-      <div class="c bars rise" style="--d:6"><div class="h">Last 12 months <span class="s">· monthly return on capital, stacked</span></div><div class="chart" id="ov-bars"></div></div>
-      <div class="c tree rise" style="--d:7"><div class="h">Strategy map <span class="s">· latest month · size = winning months</span></div><div class="tm" id="ov-tm"></div></div>
-      <div class="c feed rise" style="--d:8"><div class="h">Latest results</div><div id="ov-feed"></div></div>
+      <div class="c pod rise" style="--d:6"><div class="h">Leaderboard <span class="s">· backtest CAGR</span><div class="r"><a class="ghost" href="#leaderboard" data-go="leaderboard">Open →</a></div></div><div id="ov-pod"></div></div>
+      <div class="c bars rise" style="--d:7"><div class="h">Last 12 months <span class="s">· monthly return on capital, stacked</span></div><div class="chart" id="ov-bars"></div></div>
+      <div class="c hero rise" style="--d:8"><div class="h">Winning months <span class="s">· all 4 strategies</span></div>
+        <div class="big"><span id="ov-big">0</span>%<small>green</small></div><div class="sub" id="ov-sub"></div><canvas id="globe" width="640" height="640" aria-hidden="true"></canvas><div class="tags" id="ov-tags"></div></div>
+      <div class="c tree rise" style="--d:9"><div class="h">Strategy map <span class="s">· latest month · size = winning months</span></div><div class="tm" id="ov-tm"></div></div>
     </div>
   </section>
 
@@ -799,7 +867,21 @@ const globe = (() => {
 })();
 
 /* ================= OVERVIEW ================= */
+
+function rWelcome() {
+  const up = DATA.reduce((a, s) => a + s.up, 0), n = DATA.reduce((a, s) => a + s.n, 0), best = [...DATA].sort((a, b) => b.cagr - a.cagr)[0], deep = [...DATA].sort((a, b) => b.dd - a.dd)[0];
+  const nC = DATA.filter(s => s.cur === 'USD').length, nN = DATA.length - nC, nm = s => (typeof LABEL !== 'undefined' && LABEL[s.short]) || s.short;
+  countUp($('wl-win'), Math.round(up / n * 100), v => Math.round(v) + '%'); countUp($('wl-cagr'), best.cagr * 100, v => Math.round(v) + '%'); countUp($('wl-n'), DATA.length, v => Math.round(v));
+  const T = [
+    ['Winning months', Math.round(up / n * 100), v => Math.round(v) + '%', `${up} of ${n} months green`, up / n, '#10B981'],
+    ['Best CAGR', best.cagr * 100, v => v.toFixed(1) + '%', nm(best), Math.min(1, best.cagr / 2), '#8B5CF6'],
+    ['Strategies live', DATA.length, v => Math.round(v), `${nC} Crypto · ${nN} Nifty · more coming`, Math.min(1, DATA.length / 6), '#06B6D4'],
+    ['Deepest dip', deep.dd * 100, v => v.toFixed(1) + '%', `${nm(deep)} · max drawdown`, deep.dd, '#F43F5E']];
+  const box = $('ov-tiles'); box.innerHTML = T.map((t, i) => `<div class="c tile rise" style="--d:${i + 1};--c:${t[5]}"><div class="tl">${t[0]}</div><div class="tv"><span>0</span></div><div class="tb"><i style="--w:${(t[4] * 100).toFixed(0)}%"></i></div><div class="ts">${t[3]}</div></div>`).join('');
+  box.querySelectorAll('.tv span').forEach((e, i) => countUp(e, T[i][1], T[i][2]));
+}
 function rOverview() {
+  try { rWelcome(); } catch (e) {}
   const up = DATA.reduce((a, s) => a + s.up, 0), n = DATA.reduce((a, s) => a + s.n, 0);
   countUp($('ov-big'), Math.round(up / n * 100), v => Math.round(v));
   $('ov-sub').textContent = `${up} of ${n} backtest months ended in profit across all four strategies.`;
